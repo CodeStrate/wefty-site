@@ -1,0 +1,30 @@
+---
+// The changelog: every release's notes, inside the docs theme so it has the sidebar and search.
+import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
+import { getReleases } from "../lib/releases";
+
+const releases = await getReleases();
+const date = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric" });
+---
+
+<StarlightPage
+  frontmatter={{
+    title: "Changelog",
+    description: "What changed in each Wefty release.",
+  }}
+  headings={releases.map((release) => ({ depth: 2, slug: release.tag, text: release.name }))}
+>
+  {
+    releases.map((release) => (
+      <section>
+        <h2 id={release.tag}>{release.name}</h2>
+        <p>
+          {date.format(new Date(release.publishedAt))}
+          {release.prerelease ? " · Pre-release" : ""} ·{" "}
+          <a href={release.url}>Downloads on GitHub</a>
+        </p>
+        <Fragment set:html={release.html} />
+      </section>
+    ))
+  }
+</StarlightPage>

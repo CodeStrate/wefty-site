@@ -1,0 +1,27 @@
+---
+// The live timeline band: an illustrative, endless timeline drawn on a canvas (scripts/river.ts).
+import { AGENTS } from "../../lib/site";
+---
+
+<section class="river" aria-label="A live, illustrative timeline of agent sessions">
+  <div class="river-mask"><canvas id="river" aria-hidden="true"></canvas></div>
+  <div class="river-foot">
+    <span class="node start" aria-hidden="true"></span>
+    <span class="legend fine">
+      {
+        AGENTS.map((agent) => (
+          <span>
+            <i class={`dot ${agent.key}`} />
+            {agent.name}
+          </span>
+        ))
+      }
+      <span><i class="dia"></i>memory</span>
+    </span>
+    <span class="fine live">Live: watch a lane hit its limit and carry on in another agent.</span>
+  </div>
+</section>
+
+<script>
+  import "../../scripts/river";
+</script>

@@ -1,0 +1,35 @@
+---
+// The landing page. Reads left to right, top to bottom: the hero, the live timeline band, then a
+// thread (the weft) that steps down and right through each section to the download.
+import Landing from "../layouts/Landing.astro";
+import Header from "../components/landing/Header.astro";
+import Hero from "../components/landing/Hero.astro";
+import River from "../components/landing/River.astro";
+import Look from "../components/landing/Look.astro";
+import Handoff from "../components/landing/Handoff.astro";
+import Facts from "../components/landing/Facts.astro";
+import Download from "../components/landing/Download.astro";
+import Footer from "../components/landing/Footer.astro";
+---
+
+<Landing>
+  <Header />
+  <main id="top">
+    <Hero />
+    <River />
+    <div class="flow" id="flow">
+      <svg class="thread" aria-hidden="true"><path class="base"></path><path class="fill"></path></svg>
+      <Look />
+      <Handoff />
+      <Facts />
+      <Download />
+    </div>
+  </main>
+  <Footer />
+</Landing>
+
+<script>
+  import "../scripts/thread";
+  import "../scripts/reveal";
+  import "../scripts/downloads";
+</script>

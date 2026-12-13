@@ -1,0 +1,14 @@
+/* Docs and changelog: Starlight's theme, with Tailwind utilities on top and Wefty's colours. */
+@layer base, starlight, theme, components, utilities;
+
+@import "@astrojs/starlight-tailwind";
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+@theme {
+  /* Starlight builds its accent from these four: light tint, main, dark, darkest. */
+  --color-accent-200: #f2c4cd;
+  --color-accent-600: #ba1434;
+  --color-accent-900: #4a0f1f;
+  --color-accent-950: #2a0812;
+}

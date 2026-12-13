@@ -1,0 +1,82 @@
+---
+// Step 01: screenshot tabs that advance on their own (scripts/shots.ts).
+import { getImage } from "astro:assets";
+import timeline from "../../assets/shots/timeline.png";
+import graph from "../../assets/shots/graph.png";
+import handoffMenu from "../../assets/shots/handoff-menu.png";
+import memory from "../../assets/shots/memory.png";
+
+const SHOTS = [
+  {
+    key: "timeline",
+    label: "Timeline",
+    image: timeline,
+    alt: "Wefty's timeline: one lane per project, sessions coloured by agent, memory files as diamonds",
+    caption:
+      "Timeline: one lane per project. Bars are sessions, coloured by agent; diamonds are memory files at their last edit.",
+  },
+  {
+    key: "graph",
+    label: "Graph",
+    image: graph,
+    alt: "Wefty's graph: projects as hubs with their sessions and memories around them",
+    caption:
+      "Graph: each project is a hub with its sessions and memories. Links show which sessions read or wrote which memory.",
+  },
+  {
+    key: "session",
+    label: "Session",
+    image: handoffMenu,
+    alt: "A session open beside the timeline, with the handoff menu showing Continue in Claude Code and Continue in Codex",
+    caption:
+      "Session: the full transcript, searchable. Its menu copies a handoff or continues the work in another agent.",
+  },
+  {
+    key: "memory",
+    label: "Memory",
+    image: memory,
+    alt: "A memory file open in Wefty, with its project, location, and contents",
+    caption: "Memory: read and edit memory files in place, see where they apply and what links to them.",
+  },
+];
+
+// Optimized at build time; the script swaps between these URLs.
+const shots = await Promise.all(
+  SHOTS.map(async ({ image, ...shot }) => ({
+    ...shot,
+    src: (await getImage({ src: image, format: "webp", width: 1600 })).src,
+  })),
+);
+const first = shots[0];
+---
+
+<section class="step" id="look" style="--i: 0" aria-labelledby="look-h">
+  <span class="node" aria-hidden="true"></span>
+  <p class="eyebrow">01 / Look</p>
+  <div class="step-head">
+    <div>
+      <h2 id="look-h">Three ways to look. One library.</h2>
+      <p class="sub">
+        Wefty reads the transcripts, memory files, and project context your agents leave behind, and
+        lays them out by project and time.
+      </p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Screens" data-shots={JSON.stringify(shots)}>
+      {
+        shots.map((shot, index) => (
+          <button role="tab" aria-selected={index === 0 ? "true" : "false"} data-shot={shot.key}>
+            {shot.label}
+          </button>
+        ))
+      }
+    </div>
+  </div>
+  <figure class="shot">
+    <img id="shot-img" src={first.src} width="1600" height="1000" alt={first.alt} />
+    <figcaption class="fine" id="shot-cap">{first.caption}</figcaption>
+  </figure>
+</section>
+
+<script>
+  import "../../scripts/shots";
+</script>

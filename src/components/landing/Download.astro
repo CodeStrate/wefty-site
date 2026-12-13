@@ -1,0 +1,21 @@
+---
+// Step 04: the download buttons again (scripts/downloads.ts), and where to go next.
+import { url, REPO_URL } from "../../lib/site";
+---
+
+<section class="step end" id="download" aria-labelledby="end-h">
+  <span class="node" aria-hidden="true"></span>
+  <p class="eyebrow">04 / Get it</p>
+  <h2 id="end-h">Keep building when your agent can't.</h2>
+  <p class="sub">
+    For macOS on Apple Silicon, Windows 10 and 11, and Linux (AppImage or .deb). Builds are unsigned while
+    Wefty is in beta, so your OS will ask once before opening it.
+  </p>
+  <div class="cta" data-downloads></div>
+  <div class="links fine">
+    <a href={url("docs/install/")}>How to install</a>
+    <a href={url("changelog/")}>What's new</a>
+    <a href={REPO_URL}>Source on GitHub</a>
+    <a href={`${REPO_URL}/issues`}>Report an issue</a>
+  </div>
+</section>

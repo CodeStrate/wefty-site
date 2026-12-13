@@ -1,0 +1,50 @@
+---
+// Step 02: how a handoff works, beside an example brief.
+---
+
+<section class="step" id="handoff" style="--i: 1" aria-labelledby="handoff-h">
+  <span class="node" aria-hidden="true"></span>
+  <p class="eyebrow">02 / Hand off</p>
+  <h2 id="handoff-h">When one agent stops, another picks up.</h2>
+  <div class="split">
+    <ol class="steps">
+      <li>
+        <b>Open the session.</b><span>It's already in the library. Wefty watches the agents' folders.</span>
+      </li>
+      <li>
+        <b>Continue in another agent.</b><span
+          >One click in the session's menu: Claude Code, Codex, Opencode, or Antigravity, whichever agent
+          you started in.</span
+        >
+      </li>
+      <li>
+        <b>Keep going.</b><span
+          >Wefty writes a Markdown brief from the transcript and starts the next agent in your project, in
+          its built-in terminal.</span
+        >
+      </li>
+    </ol>
+    <pre
+      class="brief"
+      aria-label="An example handoff"><span class="h"># Handoff: Proration for mid-cycle upgrades</span>
+<span class="m">- Harness: Claude Code · Branch: main</span>
+<span class="m">- Project: ~/code/billing-service</span>
+
+<span class="h">## Goal (first request)</span>
+<span class="q">&gt; Add proration when a customer upgrades</span>
+<span class="q">&gt; mid billing cycle.</span>
+
+<span class="h">## Open threads</span>
+- Review edge cases
+- Update the docs
+
+<span class="h">## Files touched (3)</span>
+- src/billing/proration.ts
+- src/billing/invoice.ts
+- test/proration.test.ts</pre>
+  </div>
+  <p class="fine note">
+    Your repository is never touched: no handoff file, no commit, no branch. Nothing to prepare before you
+    hit a limit.
+  </p>
+</section>

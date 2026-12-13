@@ -1,0 +1,20 @@
+---
+// The sticky top bar: transparent at the top, blurred once the page scrolls (scripts/nav.ts).
+import { base, url, REPO_URL } from "../../lib/site";
+---
+
+<header class="bar">
+  <a class="brand" href="#top"><img src={`${base}img/icon-64.png`} alt="" />Wefty</a>
+  <nav aria-label="Site">
+    <a href="#look">Look</a>
+    <a href="#handoff">Hand off</a>
+    <a href={url("docs/install/")}>Docs</a>
+    <a href={url("changelog/")}>Changelog</a>
+    <a href={REPO_URL}>GitHub</a>
+    <a class="go" href="#download">Download</a>
+  </nav>
+</header>
+
+<script>
+  import "../../scripts/nav";
+</script>

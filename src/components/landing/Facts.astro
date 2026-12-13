@@ -1,0 +1,49 @@
+---
+// Step 03: the supported agents and what Wefty does with their files.
+import { AGENTS } from "../../lib/site";
+
+const FACTS = [
+  {
+    title: "Edit memory in place",
+    text: "Fix a wrong line in CLAUDE.md or a memory file, and every agent that reads it gets the fix.",
+  },
+  {
+    title: "See what touched what",
+    text: "A graph links sessions to the memories they read or wrote, across projects.",
+  },
+  {
+    title: "A terminal inside",
+    text: "Resume any session in its own folder, or drop a path at the prompt. Nothing runs until you press Enter.",
+  },
+  {
+    title: "Local only",
+    text: "No account, no telemetry, no sync. It reads and writes your local files and nothing else.",
+  },
+];
+---
+
+<section class="step" id="facts" style="--i: 2" aria-labelledby="facts-h">
+  <span class="node" aria-hidden="true"></span>
+  <p class="eyebrow">03 / Under the hood</p>
+  <h2 id="facts-h">It reads what's already there.</h2>
+  <div class="chips" aria-label="Supported agents">
+    {
+      AGENTS.map((agent) => (
+        <span class="chip">
+          <i class={`dot ${agent.key}`} />
+          {agent.name}
+        </span>
+      ))
+    }
+  </div>
+  <div class="facts">
+    {
+      FACTS.map((fact) => (
+        <div>
+          <b>{fact.title}</b>
+          <span>{fact.text}</span>
+        </div>
+      ))
+    }
+  </div>
+</section>
