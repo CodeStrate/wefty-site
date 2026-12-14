@@ -15,9 +15,21 @@ Wefty calls each agent a **harness**. Only Claude Code is scanned at first. To a
 | Codex CLI | Yes | `codex resume` | Sessions tested; generated memories untested |
 | Opencode | Yes | `opencode --session` | Untested |
 | Antigravity CLI (`agy`) | Yes | `agy --conversation` | Untested |
-| Cursor | Yes | None: opens a terminal in the folder | Untested |
+| Cursor | Yes | None: opens a terminal in the folder | Limited (see below) |
 
 To stop scanning a harness, right-click it in the sidebar and choose **Remove from Library**, or switch it off in **Settings → Harnesses**. Its files aren't touched. One harness always stays on, so the last one can't be removed.
+
+## Cursor support is limited
+
+Since 0.3.0, Cursor sessions get less than the other agents: Wefty doesn't read the details the new session features use from Cursor's chat history. A Cursor session shows your prompts, the replies, and each tool call's name and arguments, but:
+
+- no times, so no day dividers;
+- no questions you were asked, so no decision cards;
+- no tool output, so tool calls say "No result recorded." and are never marked failed.
+
+Cursor also can't resume, can't be picked under **Continue In**, and its chats can't be moved to the Trash from Wefty. You can still hand a Cursor session off to another agent: **Copy Handoff** and **Continue In** work from any session.
+
+Cursor support will follow user feedback, and a later release will mark Cursor as a legacy harness. If you rely on it, [open an issue](https://github.com/CodeStrate/Wefty/issues).
 
 ## Where sessions come from
 

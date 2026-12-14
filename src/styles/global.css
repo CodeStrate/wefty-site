@@ -12,3 +12,13 @@
   --color-accent-900: #4a0f1f;
   --color-accent-950: #2a0812;
 }
+
+/* Release notes come as GitHub's HTML, without the docs theme's code styling. Wrap long lines so
+   a code block (or an unclosed one) never runs into the page's right-hand contents. */
+.release-notes pre {
+  max-width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--sl-color-gray-5);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

@@ -5,6 +5,10 @@ description: "The transcript view: what an agent did, what it asked you, and wha
 
 Click a session anywhere (a timeline bar, a graph node, a list row) to open it in the panel on the right.
 
+:::note
+Cursor sessions show less: no day dividers, decision cards or tool output. See [Cursor support is limited](../first-run/#cursor-support-is-limited).
+:::
+
 ![A Claude Code session open beside the list](../../../assets/shots/session.png)
 
 ## At the top

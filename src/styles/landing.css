@@ -99,6 +99,8 @@ p { margin: 0; text-wrap: pretty; }
 .hero h1 { font-size: clamp(40px, 4.6vw, 64px); line-height: 1.02; margin: 20px 0 20px; }
 .hero .lede { color: var(--lavender); font-size: 18px; max-width: 32em; }
 .hero .fine { margin-top: 22px; }
+.hero .ph { display: inline-block; margin-top: 18px; }
+.hero .ph img { display: block; }
 
 /* Timeline band, full bleed, fading into the page on every edge */
 .river { position: relative; }
@@ -247,6 +249,8 @@ p { margin: 0; text-wrap: pretty; }
   .step.end { margin-left: 0; max-width: none; }
   .split, .facts { grid-template-columns: 1fr; }
   .tabs { gap: 16px; overflow-x: auto; max-width: 100%; }
+  /* Wrap the example handoff instead of scrolling it sideways inside the page. */
+  .brief { padding: 18px 16px; white-space: pre-wrap; overflow-wrap: anywhere; }
   .cta .btn { width: 100%; justify-content: center; }
   .cta .btn-group { width: 100%; }
   .cta .btn-group > .btn { width: auto; }
@@ -254,6 +258,9 @@ p { margin: 0; text-wrap: pretty; }
   /* No room for the AppImage note beside the .deb segment on a phone. */
   .cta .btn-group small { display: none; }
   .foot { padding-left: var(--gutter); padding-right: var(--gutter); }
+}
+@media (max-width: 360px) {
+  .tabs { gap: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

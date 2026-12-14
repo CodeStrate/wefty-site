@@ -23,7 +23,7 @@ const date = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", y
           {release.prerelease ? " · Pre-release" : ""} ·{" "}
           <a href={release.url}>Downloads on GitHub</a>
         </p>
-        <Fragment set:html={release.html} />
+        <div class="release-notes" set:html={release.html} />
       </section>
     ))
   }
