@@ -89,6 +89,34 @@ p { margin: 0; text-wrap: pretty; }
 .btn.primary + .btn.seg { border-color: rgba(31, 206, 231, 0.55); color: var(--cyan); background: rgba(31, 206, 231, 0.08); }
 .btn.primary + .btn.seg:hover { background: rgba(31, 206, 231, 0.16); }
 
+/* The macOS menu: a segment like .deb that slides out a panel under the whole button. */
+.btn-group.has-menu { position: relative; }
+.dl-menu { display: flex; }
+.dl-menu > summary { list-style: none; cursor: pointer; }
+.dl-menu > .btn { transform: none; }
+.dl-menu > summary::-webkit-details-marker { display: none; }
+.dl-menu > summary svg { width: 14px; height: 14px; transition: transform 0.2s ease; }
+.dl-menu[open] > summary svg { transform: rotate(180deg); }
+.btn.primary + .dl-menu > .btn.seg { border-color: rgba(31, 206, 231, 0.55); color: var(--cyan); background: rgba(31, 206, 231, 0.08); }
+.btn.primary + .dl-menu > .btn.seg:hover { background: rgba(31, 206, 231, 0.16); }
+.dl-menu .menu {
+  position: absolute; z-index: 20; top: calc(100% + 8px); left: 0; width: 100%; min-width: min(300px, calc(100vw - 2 * var(--gutter)));
+  display: flex; flex-direction: column; padding: 6px; border: 1px solid var(--line); border-radius: 10px;
+  background: #121115; box-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.7);
+  font: 500 12.5px var(--mono); color: var(--lavender);
+}
+.dl-menu[open] .menu { animation: slide-out 0.22s ease-out; }
+@keyframes slide-out { from { opacity: 0; transform: translateY(-8px); } }
+.dl-menu .item { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 10px; padding: 8px 10px; border-radius: 6px; color: inherit; text-decoration: none; }
+.dl-menu a.item:hover { background: rgba(170, 166, 176, 0.08); color: var(--white); }
+.dl-menu .item > span:first-child { color: var(--white); }
+.dl-menu .brew { border-top: 1px solid var(--line); border-radius: 0; margin-top: 4px; padding-top: 12px; }
+.dl-menu .cmd { display: flex; align-items: center; gap: 4px; width: 100%; padding: 4px 4px 4px 10px; border: 1px solid var(--line); border-radius: 8px; }
+.dl-menu code { font: inherit; flex: 1; overflow-wrap: anywhere; }
+.dl-menu button { flex: none; font: inherit; color: inherit; background: none; border: 0; padding: 2px 8px; cursor: pointer; }
+.dl-menu button:hover, .dl-menu .guide:hover { color: var(--white); }
+.dl-menu .guide { color: inherit; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+
 /* Hero: top left */
 .hero { position: relative; padding: clamp(50px, 9vh, 110px) var(--gutter) 40px var(--inset); max-width: 1280px; }
 .hero::before {
@@ -255,6 +283,7 @@ p { margin: 0; text-wrap: pretty; }
   .cta .btn-group { width: 100%; }
   .cta .btn-group > .btn { width: auto; }
   .cta .btn-group > .btn:first-child { flex: 1; min-width: 0; }
+  .cta .dl-menu > .btn { width: auto; }
   /* No room for the AppImage note beside the .deb segment on a phone. */
   .cta .btn-group small { display: none; }
   .foot { padding-left: var(--gutter); padding-right: var(--gutter); }
@@ -267,4 +296,5 @@ p { margin: 0; text-wrap: pretty; }
   .btn, .btn svg, .node, .tabs button, .shot img, .facts > div, .bar { transition: none; }
   .reveal { opacity: 1; transform: none; }
   .tabs.auto button[aria-selected="true"]::after { animation: none; }
+  .dl-menu[open] .menu { animation: none; }
 }
